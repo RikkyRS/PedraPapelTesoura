@@ -1,8 +1,8 @@
 let humanScore = 0;
 let computerScore = 0;
 
-function getComputerChoice(max) {
-    return Math.floor(Math.random() * max);
+function getComputerChoice() {
+    return Math.floor(Math.random() * 3);
 }
 
 function getChoiceName(choice) {
@@ -16,7 +16,12 @@ function getChoiceName(choice) {
 }
 
 function getHumanChoice() {
-    return prompt("Escolha: Pedra, Papel, Tesoura").toLowerCase();
+    const validChoices = ["pedra", "papel", "tesoura"];
+    let choice;
+    do {
+        choice = prompt("Escolha: Pedra, Papel, Tesoura").toLowerCase().trim();
+    } while (!validChoices.includes(choice));
+    return choice;
 }
 
 function playRounds(humanChoice, computerChoice) {
@@ -39,7 +44,7 @@ function playRounds(humanChoice, computerChoice) {
 
 function playGame(rounds) {
     for (let i = 0; i < rounds; i++) {
-        let computerChoice = getComputerChoice(3);
+        let computerChoice = getComputerChoice();
         let humanChoice = getHumanChoice();
 
         console.log(`Rodada ${i + 1}`);
