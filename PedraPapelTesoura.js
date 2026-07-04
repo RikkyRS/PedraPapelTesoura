@@ -1,60 +1,50 @@
 let humanScore = 0;
 let computerScore = 0;
 
+const resultado = document.getElementById("resultado");
+const placar = document.getElementById("placar");
+const vencedor = document.getElementById("vencedor");
+
 function getComputerChoice() {
     return Math.floor(Math.random() * 3);
 }
+function desativarBotoes() {
+    document.getElementById("pedra").disabled = true;
+    document.getElementById("papel").disabled = true;
+    document.getElementById("tesoura").disabled = true;
+}
 
 function getChoiceName(choice) {
-    if (choice === 0) {
-        return "Pedra";
-    } else if (choice === 1) {
-        return "Papel";
-    } else {
-        return "Tesoura";
-    }
-}
+    if (choice === 0) return "Pedra";
+    else if (choice === 1) return "Papel";
+    else return "Tesoura";
+};
+function playRound(humanChoice) {
+    const computerChoice = getComputerChoice();
+    const computerName = getChoiceName(computerChoice);
 
-function getHumanChoice() {
-    const validChoices = ["pedra", "papel", "tesoura"];
-    let choice;
-    do {
-        choice = prompt("Escolha: Pedra, Papel, Tesoura").toLowerCase().trim();
-    } while (!validChoices.includes(choice));
-    return choice;
-}
-
-function playRounds(humanChoice, computerChoice) {
-    const computerName = getChoiceName(computerChoice).toLowerCase();
-
+    let mensagem = '';
     if (humanChoice === computerName) {
-        return "Empate!";
+        mensagem = `Empate! Ambos escolheram ${humanChoice}.`;
     } else if (
-        (humanChoice === "pedra" && computerName === "tesoura") ||
-        (humanChoice === "papel" && computerName === "pedra") ||
-        (humanChoice === "tesoura" && computerName === "papel")
+        (humanChoice === "Pedra" && computerName === "Tesoura") ||
+        (humanChoice === "Papel" && computerName === "Pedra") ||
+        (humanChoice === "Tesoura" && computerName === "Papel")
     ) {
         humanScore++;
-        return "Você ganhou!";
+        mensagem = `Você ganhou! ${humanChoice} vence ${computerName}.`;
     } else {
         computerScore++;
-        return "Você perdeu!";
+        mensagem = `Você perdeu! ${computerName} vence ${humanChoice}.`;
+    }
+    
+    resultado.textContent = mensagem;
+    placar.textContent = `Placar: Humano ${humanScore} x Computador ${computerScore}`;
+    if (humanScore === 5 || computerScore === 5) {
+        vencedor.textContent = humanScore === 5 ? "Você venceu o jogo!" : "O computador venceu o jogo!";
+        desativarBotoes();
     }
 }
-
-function playGame(rounds) {
-    for (let i = 0; i < rounds; i++) {
-        let computerChoice = getComputerChoice();
-        let humanChoice = getHumanChoice();
-
-        console.log(`Rodada ${i + 1}`);
-        console.log(
-            `${humanChoice.charAt(0).toUpperCase() + humanChoice.slice(1)} vs ${getChoiceName(computerChoice)}`
-        );
-        console.log(playRounds(humanChoice, computerChoice));
-    }
-
-    console.log(`Placar final: Humano ${humanScore} x Computador ${computerScore}`);
-}
-
-playGame(5);
+document.getElementById("pedra").addEventListener("click", () => playRound("Pedra"));
+document.getElementById("papel").addEventListener("click", () => playRound("Papel"));
+document.getElementById("tesoura").addEventListener("click", () => playRound("Tesoura"));
